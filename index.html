@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Mario: 100 Doors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>SUPER MARIO: 100 DOORS</h1>
+
+    <div id="game-container">
+        <!-- HUD overlay -->
+        <div id="hud">
+            <div id="hud-left">
+                <div>MARIO</div>
+                <div id="hud-score">000000</div>
+                <div style="margin-top: 5px;">LIVES: <span id="hud-lives">x 3</span></div>
+            </div>
+            <div id="hud-center">
+                <div>DOORS CHECKED</div>
+                <div id="hud-checked">0 / 100</div>
+                <div id="progress-container">
+                    <div id="progress-bar"></div>
+                    <div id="progress-text">0%</div>
+                </div>
+            </div>
+            <div id="hud-right">
+                <div>WORLD</div>
+                <div id="hud-level">1-1</div>
+                <div style="margin-top: 5px;">TIME: <span id="hud-time">300</span></div>
+            </div>
+        </div>
+
+        <!-- Screen overlays (Start, Win, Game Over) -->
+        <div id="screen-overlay">
+            <div id="overlay-title" class="overlay-title">100 DOORS</div>
+            <div id="overlay-subtitle" class="overlay-subtitle">
+                Find the ONE correct door out of 100 to escape each world!<br><br>
+                Beware of trap doors that warp you back.<br>
+                Incorrect doors will be marked as visited.
+            </div>
+            <button id="start-btn" class="btn">START GAME</button>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" width="800" height="480"></canvas>
+    </div>
+
+    <div id="controls-info">
+        CONTROLS: [A] [D] or [ARROWS] to Move | [SPACE] or [W] or [UP] to Jump<br>
+        [W] or [UP] at a door to ENTER | Avoid spikes and enemies!
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

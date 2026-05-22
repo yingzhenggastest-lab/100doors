@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #111;
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    text-align: center;
+    color: #ff4500;
+    text-shadow: 3px 3px #000;
+}
+
+#game-container {
+    position: relative;
+    border: 4px solid #fff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    background-color: #5c94fc; /* Classic NES sky blue */
+    width: 800px;
+    height: 480px;
+}
+
+canvas {
+    display: block;
+    image-rendering: pixelated;
+}
+
+#hud {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    font-size: 10px;
+    text-shadow: 2px 2px #000;
+    z-index: 10;
+}
+
+#hud-left, #hud-center, #hud-right {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#hud-center {
+    align-items: center;
+}
+
+#progress-container {
+    width: 200px;
+    height: 12px;
+    border: 2px solid #fff;
+    background: #000;
+    position: relative;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #00fc00;
+    transition: width 0.1s ease;
+}
+
+#progress-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-size: 6px;
+    top: 3px;
+    color: #fff;
+    text-shadow: 1px 1px #000;
+}
+
+#screen-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    text-align: center;
+}
+
+#screen-overlay.hidden {
+    display: none !important;
+}
+
+.overlay-title {
+    font-size: 32px;
+    color: #ff4500;
+    margin-bottom: 20px;
+    text-shadow: 4px 4px #000;
+    animation: blink 1.5s infinite;
+}
+
+.overlay-subtitle {
+    font-size: 12px;
+    color: #fff;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.btn {
+    background-color: #ff4500;
+    color: #fff;
+    border: 3px solid #fff;
+    padding: 12px 24px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 4px 4px #000;
+    transition: transform 0.1s;
+}
+
+.btn:hover {
+    background-color: #ff6347;
+    transform: scale(1.05);
+}
+
+.btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px #000;
+}
+
+#controls-info {
+    margin-top: 20px;
+    font-size: 8px;
+    color: #aaa;
+    text-align: center;
+    line-height: 1.6;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
